@@ -2,7 +2,9 @@
 
 A 30-second film launching a customer-support assistant that answers on WhatsApp, and the page that presents it.
 
-Open `index.html` in a browser. There's nothing to install.
+**Watch it: https://raghavjhamb-svg.github.io/blue-ticks/**
+
+Or open `index.html` in a browser. There's nothing to install.
 
 - `index.html`: the idea, storyboard, timed playback and production plan
 - `media/`: the 30-second film, a 15-second vertical cut and Any Hour, a 17-second bonus film

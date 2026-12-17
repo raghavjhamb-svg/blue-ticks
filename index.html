@@ -70,6 +70,8 @@
   .cut video { width: 100%; aspect-ratio: 9 / 16; border-radius: 6px; background: #000; display: block; }
   .cut p { max-width: 38rem; margin-top: .9rem; }
 
+  .bonus video { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 1.75rem; border-radius: 6px; background: #000; }
+
   .scroll { overflow-x: auto; margin-top: 1.75rem; }
   table { width: 100%; border-collapse: collapse; min-width: 40rem; }
   th, td { text-align: left; vertical-align: top; padding: .95rem 1.5rem .95rem 0; border-bottom: 1px solid var(--line); }
@@ -152,9 +154,15 @@
     </div>
   </section>
 
+  <section class="bonus">
+    <h2>Bonus: Any Hour</h2>
+    <p class="intro">Blue Ticks shows one night. This 17-second companion shows the whole day: five passengers, five questions, five answers. It’s for the internal launch, on office screens or at the start of a town hall, and every question can be swapped for a real one.</p>
+    <video src="media/any-hour-17s.mp4" poster="frames/any-hour.jpg" controls preload="metadata" playsinline aria-label="Any Hour, a 17-second motion graphics film"></video>
+  </section>
+
   <section>
     <h2>Production plan</h2>
-    <p class="intro">What you’ve just watched is a first version, made to agree the idea. This is how I’d make the final film.</p>
+    <p class="intro">The Blue Ticks film on this page is a first version, made to agree the idea. This is how I’d make the final one.</p>
     <div class="scroll">
       <table>
         <thead><tr><th scope="col">Shots</th><th scope="col">How</th><th scope="col">Why</th></tr></thead>
@@ -176,6 +184,7 @@
         <li><strong>Stills:</strong> GPT Image 2.5, in invideo</li>
         <li><strong>Moving shots (1, 3, 6, 8, 9):</strong> Seedance 2.5, in invideo, each starting from its still</li>
         <li><strong>Voice, music and location sound:</strong> ElevenLabs, in invideo</li>
+        <li><strong>Any Hour:</strong> HyperFrames, which renders video from HTML, with Pixabay sound effects</li>
         <li><strong>Chat screens, edit, mix and this page:</strong> Claude Code</li>
       </ul>
       <p>The people, the airline and the passport are all invented.</p>

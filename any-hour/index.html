@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Any Hour</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Schibsted Grotesk"; src: url("assets/fonts/schibsted.woff2") format("woff2"); font-weight: 400 800; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0f1a22; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Schibsted Grotesk"; }
+      #wall, #cabin, #stage { position: absolute; inset: 0; }
+      #wall { background: #0f1a22; }
+
+      /* The window. #cabin scales up so the camera goes through it. */
+      #cabin { transform-origin: 500px 540px; }
+      #rim { position: absolute; left: 146px; top: 66px; width: 708px; height: 948px; border-radius: 324px; background: #1b2932; box-shadow: inset 0 10px 34px rgb(0 0 0 / .35), 0 2px 0 rgb(255 255 255 / .06); }
+      #glass { position: absolute; left: 190px; top: 110px; width: 620px; height: 860px; border-radius: 280px; overflow: hidden; background: linear-gradient(#050b1c, #0e2140 62%, #24406a); }
+      .sky { position: absolute; inset: 0; opacity: 0; }
+      #dawn { background: linear-gradient(#4c6fa5, #e8a48c 58%, #ffd9a6); }
+      #day { background: linear-gradient(#1f7fd0, #7fc0ee 60%, #d9effb); }
+      #dusk { background: linear-gradient(#2a2a63, #b4506b 55%, #ff9c5a); }
+      #night { background: linear-gradient(#050b1c, #0e2140 62%, #24406a); }
+      .disc { position: absolute; left: 0; top: 0; border-radius: 50%; }
+      #moon { width: 92px; height: 92px; background: #e6edf5; box-shadow: 0 0 70px rgb(200 220 255 / .45); }
+      #sun { width: 130px; height: 130px; background: #fff3d2; box-shadow: 0 0 110px 30px rgb(255 226 160 / .75); }
+      .star { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #dfe9ff; }
+      #clouds { position: absolute; left: -160px; top: 560px; width: 1100px; height: 420px; filter: blur(16px); }
+      .cloud { position: absolute; border-radius: 50%; background: #1a2c4a; }
+
+      #clock { position: absolute; left: 930px; top: 150px; display: flex; align-items: baseline; gap: 22px; color: #e9eff2; font-weight: 700; font-size: 250px; line-height: 1; letter-spacing: -0.05em; white-space: nowrap; }
+      #half { font-size: 64px; font-weight: 600; letter-spacing: -0.02em; }
+      .chat { position: absolute; left: 930px; top: 470px; width: 800px; height: 440px; }
+      .msg { position: absolute; padding: 26px 34px; border-radius: 30px; color: #fff; font-weight: 500; font-size: 50px; line-height: 1.2; white-space: nowrap; }
+      .ask { right: 0; top: 0; background: #005c4b; padding-bottom: 74px; }
+      .ask svg { position: absolute; right: 30px; bottom: 22px; width: 68px; height: 42px; }
+      .reply { left: 0; top: 190px; background: #24333c; }
+      svg path { fill: none; stroke: #93aaa4; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+      #end { position: absolute; inset: 0; text-align: center; color: #fff; }
+      #bigticks { position: absolute; left: 870px; top: 270px; width: 180px; height: 112px; }
+      #bigticks path { stroke: #5ccbff; stroke-dasharray: 18; }
+      #line { position: absolute; left: 0; right: 0; top: 450px; font-size: 104px; line-height: 1.15; font-weight: 700; letter-spacing: -0.03em; }
+      #line span { display: inline-block; }
+      #who { position: absolute; left: 0; right: 0; top: 620px; font-size: 44px; font-weight: 500; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="17.5" data-width="1920" data-height="1080">
+      <div id="wall"></div>
+      <div id="cabin" data-layout-allow-overflow>
+        <div id="rim"></div>
+        <div id="glass">
+          <i class="star" style="left: 150px; top: 250px"></i><i class="star" style="left: 250px; top: 130px"></i>
+          <i class="star" style="left: 470px; top: 330px"></i><i class="star" style="left: 210px; top: 420px"></i>
+          <i class="star" style="left: 350px; top: 270px"></i><i class="star" style="left: 520px; top: 480px"></i>
+          <div id="dawn" class="sky"></div>
+          <div id="day" class="sky"></div>
+          <div id="dusk" class="sky"></div>
+          <div id="night" class="sky">
+            <i class="star" style="left: 150px; top: 250px"></i><i class="star" style="left: 250px; top: 130px"></i>
+            <i class="star" style="left: 470px; top: 330px"></i><i class="star" style="left: 210px; top: 420px"></i>
+            <i class="star" style="left: 350px; top: 350px"></i><i class="star" style="left: 420px; top: 480px"></i>
+          </div>
+          <div id="moon" class="disc"></div>
+          <div id="sun" class="disc"></div>
+          <div id="clouds">
+            <i class="cloud" style="left: 0; top: 90px; width: 420px; height: 300px"></i>
+            <i class="cloud" style="left: 260px; top: 30px; width: 330px; height: 330px"></i>
+            <i class="cloud" style="left: 480px; top: 110px; width: 400px; height: 300px"></i>
+            <i class="cloud" style="left: 760px; top: 50px; width: 340px; height: 340px"></i>
+            <i class="cloud" style="left: 0; top: 210px; width: 1100px; height: 400px"></i>
+          </div>
+        </div>
+      </div>
+
+      <div id="stage">
+        <div id="clock"><span id="digits">3:07</span><span id="half">a.m.</span></div>
+        <div id="chat1" class="clip chat" data-start="0" data-duration="2.9" data-track-index="1">
+          <p class="msg ask">My daughter’s name is wrong.<svg viewBox="0 0 17 10.5"><path d="M1 5.6 4.4 9 11.4 1M7.2 7.6 8.6 9 15.6 1" /></svg></p>
+          <p class="msg reply">Fixed.</p>
+        </div>
+        <div id="chat2" class="clip chat" data-start="2.9" data-duration="2.45" data-track-index="1">
+          <p class="msg ask">Is my flight on time?<svg viewBox="0 0 17 10.5"><path d="M1 5.6 4.4 9 11.4 1M7.2 7.6 8.6 9 15.6 1" /></svg></p>
+          <p class="msg reply">Yes. Gate 12.</p>
+        </div>
+        <div id="chat3" class="clip chat" data-start="5.35" data-duration="2.25" data-track-index="1">
+          <p class="msg ask">My bag hasn’t arrived.<svg viewBox="0 0 17 10.5"><path d="M1 5.6 4.4 9 11.4 1M7.2 7.6 8.6 9 15.6 1" /></svg></p>
+          <p class="msg reply">Found it.</p>
+        </div>
+        <div id="chat4" class="clip chat" data-start="7.6" data-duration="2.8" data-track-index="1">
+          <p class="msg ask">I’ve missed my connection.<svg viewBox="0 0 17 10.5"><path d="M1 5.6 4.4 9 11.4 1M7.2 7.6 8.6 9 15.6 1" /></svg></p>
+          <p class="msg reply">You’re on the 8:40.</p>
+        </div>
+        <div id="chat5" class="clip chat" data-start="10.4" data-duration="3.2" data-track-index="1">
+          <p class="msg ask">Can I get a window seat?<svg viewBox="0 0 17 10.5"><path d="M1 5.6 4.4 9 11.4 1M7.2 7.6 8.6 9 15.6 1" /></svg></p>
+          <p class="msg reply">14A is yours.</p>
+        </div>
+      </div>
+
+      <div id="end" class="clip" data-start="13.6" data-duration="3.9" data-track-index="1">
+        <svg id="bigticks" viewBox="0 0 17 10.5"><path d="M1 5.6 4.4 9 11.4 1" /><path d="M7.2 7.6 8.6 9 15.6 1" /></svg>
+        <p id="line"><span>Awake,</span> <span>so</span> <span>you</span> <span>don’t</span> <span>have</span> <span>to</span> <span>be.</span></p>
+        <p id="who">Norhaven Air now answers on WhatsApp</p>
+      </div>
+
+      <!-- The music lifts 14s into the track, which is 1.5s here: the first blue ticks. -->
+      <audio id="music" src="assets/music.mp3" data-start="0" data-duration="17.5" data-media-start="12.5" data-volume="1.1" data-fade-out="0.8" data-track-index="2"></audio>
+      <audio id="voice" src="assets/voice.mp3" data-start="14" data-volume="1" data-track-index="3"></audio>
+      <audio id="whoosh" src="assets/whoosh-cinematic.mp3" data-start="12.6" data-duration="2" data-volume="0.25" data-fade-out="0.6" data-track-index="4"></audio>
+      <audio id="send1" src="assets/click-soft.mp3" data-start="0.38" data-duration="0.37" data-volume="0.35" data-track-index="5"></audio>
+      <audio id="reply1" src="assets/pop.mp3" data-start="1.78" data-duration="0.72" data-volume="0.3" data-track-index="5"></audio>
+      <audio id="send2" src="assets/click-soft.mp3" data-start="3.18" data-duration="0.37" data-volume="0.35" data-track-index="5"></audio>
+      <audio id="reply2" src="assets/pop.mp3" data-start="4.03" data-duration="0.72" data-volume="0.3" data-track-index="5"></audio>
+      <audio id="send3" src="assets/click-soft.mp3" data-start="5.63" data-duration="0.37" data-volume="0.35" data-track-index="5"></audio>
+      <audio id="reply3" src="assets/pop.mp3" data-start="6.48" data-duration="0.72" data-volume="0.3" data-track-index="5"></audio>
+      <audio id="send4" src="assets/click-soft.mp3" data-start="7.88" data-duration="0.37" data-volume="0.35" data-track-index="5"></audio>
+      <audio id="reply4" src="assets/pop.mp3" data-start="8.73" data-duration="0.72" data-volume="0.3" data-track-index="5"></audio>
+      <audio id="send5" src="assets/click-soft.mp3" data-start="10.68" data-duration="0.37" data-volume="0.35" data-track-index="5"></audio>
+      <audio id="reply5" src="assets/pop.mp3" data-start="11.53" data-duration="0.72" data-volume="0.3" data-track-index="5"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+
+      // t = beat start, blue = ticks turn, min = minutes past midnight
+      const BEATS = [
+        { t: 0, ask: 0.35, blue: 1.5, min: 187 },
+        { t: 2.9, ask: 3.15, blue: 3.75, min: 380, sky: "#dawn", wall: "#d8c6bf", rim: "#efe1da", ink: "#1b2530", cloud: "#f3c3ab", sun: [60, 480], moon: [420, 700] },
+        { t: 5.35, ask: 5.6, blue: 6.2, min: 810, sky: "#day", wall: "#dde6ea", rim: "#f4f8fa", ink: "#14202a", cloud: "#ffffff", sun: [250, 150], moon: [420, 900] },
+        { t: 7.6, ask: 7.85, blue: 8.45, min: 1145, sky: "#dusk", wall: "#3a2c40", rim: "#52405a", ink: "#f6e9e4", cloud: "#8c4668", sun: [440, 500], moon: [100, 900] },
+        { t: 10.4, ask: 10.65, blue: 11.25, min: 1428, sky: "#night", wall: "#0f1a22", rim: "#1b2932", ink: "#e9eff2", cloud: "#1a2c4a", sun: [520, 900], moon: [400, 190] },
+      ];
+      const time = { min: 187 };
+      const showTime = () => {
+        const m = Math.round(time.min), h = Math.floor(m / 60);
+        $("#digits").textContent = `${h % 12 || 12}:${String(m % 60).padStart(2, "0")}`;
+        $("#half").textContent = h < 12 ? "a.m." : "p.m.";
+      };
+
+      tl.set("#moon", { x: 400, y: 190 }, 0).set("#sun", { x: -40, y: 900 }, 0);
+      tl.fromTo("#clouds", { x: 60 }, { x: -60, duration: 17.5, ease: "none" }, 0);
+
+      BEATS.forEach((b, i) => {
+        const chat = `#chat${i + 1}`;
+        if (i) {
+          const move = { duration: 0.6, ease: "power2.inOut" };
+          tl.to(time, { min: b.min, duration: 0.55, ease: "power2.inOut", onUpdate: showTime }, b.t)
+            .to(b.sky, { opacity: 1, ...move }, b.t)
+            .to("#wall", { backgroundColor: b.wall, ...move, duration: 0.35 }, b.t)
+            .to("#rim", { backgroundColor: b.rim, ...move, duration: 0.35 }, b.t)
+            .to("#clock", { color: b.ink, ...move, duration: 0.35 }, b.t)
+            .to(".cloud", { backgroundColor: b.cloud, ...move }, b.t)
+            .to("#sun", { x: b.sun[0], y: b.sun[1], duration: 0.9, ease: "power3.out" }, b.t)
+            .to("#moon", { x: b.moon[0], y: b.moon[1], duration: 0.9, ease: "power3.out" }, b.t);
+        }
+        tl.fromTo(`${chat} .ask`, { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "power4.out" }, b.ask)
+          .to(`${chat} path`, { stroke: "#5ccbff", duration: 0.1 }, b.blue)
+          .fromTo(`${chat} .reply`, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power4.out" }, b.blue + 0.25);
+        if (i < 4) tl.to(`${chat} .msg`, { y: -60, opacity: 0, duration: 0.16, ease: "power2.in" }, BEATS[i + 1].t - 0.17);
+      });
+
+      // "14A is yours": the camera goes through the window.
+      tl.to("#stage", { x: 1100, opacity: 0, duration: 0.45, ease: "power3.in" }, 13.05)
+        .to("#cabin", { x: 460, scale: 4.6, duration: 0.85, ease: "power3.inOut" }, 13.05)
+        .fromTo("#bigticks path", { strokeDashoffset: 18 }, { strokeDashoffset: 0, duration: 0.3, stagger: 0.16, ease: "power2.out" }, 13.75)
+        .fromTo("#line span", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.09 }, 14)
+        .fromTo("#who", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 15.1);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

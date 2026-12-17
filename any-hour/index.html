@@ -36,6 +36,8 @@
       .ask { right: 0; top: 0; background: #005c4b; padding-bottom: 74px; }
       .ask svg { position: absolute; right: 30px; bottom: 22px; width: 68px; height: 42px; }
       .reply { left: 0; top: 190px; background: #24333c; }
+      #subs { color: #e9eff2; }
+      .sub { position: absolute; left: 930px; top: 872px; font-size: 48px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
       svg path { fill: none; stroke: #93aaa4; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
       #end { position: absolute; inset: 0; text-align: center; color: #fff; }
@@ -97,6 +99,14 @@
           <p class="msg ask">Can I get a window seat?<svg viewBox="0 0 17 10.5"><path d="M1 5.6 4.4 9 11.4 1M7.2 7.6 8.6 9 15.6 1" /></svg></p>
           <p class="msg reply">14A is yours.</p>
         </div>
+        <!-- The voiceover, in words. Its last line is the end title. -->
+        <div id="subs">
+          <p id="sub1" class="clip sub" data-start="0.25" data-duration="2.48" data-track-index="6">Ask at three in the morning.</p>
+          <p id="sub2" class="clip sub" data-start="2.95" data-duration="2.23" data-track-index="6">Ask before breakfast.</p>
+          <p id="sub3" class="clip sub" data-start="5.4" data-duration="2.03" data-track-index="6">Ask over lunch.</p>
+          <p id="sub4" class="clip sub" data-start="7.75" data-duration="2.48" data-track-index="6">Ask between flights.</p>
+          <p id="sub5" class="clip sub" data-start="10.5" data-duration="3.0" data-track-index="6">Ask at midnight.</p>
+        </div>
       </div>
 
       <div id="end" class="clip" data-start="13.6" data-duration="3.9" data-track-index="1">
@@ -150,7 +160,7 @@
             .to(b.sky, { opacity: 1, ...move }, b.t)
             .to("#wall", { backgroundColor: b.wall, ...move, duration: 0.35 }, b.t)
             .to("#rim", { backgroundColor: b.rim, ...move, duration: 0.35 }, b.t)
-            .to("#clock", { color: b.ink, ...move, duration: 0.35 }, b.t)
+            .to("#clock, #subs", { color: b.ink, ...move, duration: 0.35 }, b.t)
             .to(".cloud", { backgroundColor: b.cloud, ...move }, b.t)
             .to("#sun", { x: b.sun[0], y: b.sun[1], duration: 0.9, ease: "power3.out" }, b.t)
             .to("#moon", { x: b.moon[0], y: b.moon[1], duration: 0.9, ease: "power3.out" }, b.t);

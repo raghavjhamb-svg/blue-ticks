@@ -20,3 +20,11 @@ ffmpeg -v error -y -i vo1.mp3 -i vo2.mp3 -i vo3.mp3 -i vo6.mp3 -i vo8.mp3 -ss 7.
  [5]volume=0.75[m];[6]atrim=0:12,volume=15dB,volume='if(lt(t,6.5),1,max(0.3,1-(t-6.5)*2))':eval=frame[r];[7]atrim=0:3.1,volume=0.45,afade=t=in:d=0.2,$(at 11900)[j];
  [8]$(at 6800)[x];[9]$(at 9220)[p];[10]$(at 10870)[q];
  [a][b][c][d][f][m][r][j][x][p][q]amix=inputs=11:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=14,aresample=48000,aformat=channel_layouts=stereo,afade=t=out:st=14.2:d=0.8[o]" -map "[o]" -t 15 cut.wav
+# Any Hour: one voice read, cut so each line lands on its time of day. The gap after "Awake" is tightened.
+# The last phrase sits just ahead of a finger snap at 15.5s, which otherwise blurs the word "be".
+# The last number levels each line with the first, in dB. The music dips while she speaks.
+cut() { echo "[0:a]atrim=$1:$2,volume=$4dB,asetpts=N/SR/TB,afade=t=in:d=0.02,areverse,afade=t=in:d=0.06,areverse,$(at $3)"; }
+ffmpeg -v error -y -i any-hour-voice.m4a -filter_complex "
+ $(cut 0 1.6 250 0.0)[a];$(cut 2.42 3.8 2950 5.0)[b];$(cut 4.65 5.7 5400 0.3)[c];$(cut 6.42 7.95 7700 1.4)[d];$(cut 8.5 9.62 10500 0.6)[e];$(cut 10.67 11.3 14000 0.2)[f];$(cut 12.12 13.2 14650 3.0)[g];
+ [a][b][c][d][e][f][g]amix=inputs=7:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=14,aresample=48000,aformat=channel_layouts=stereo[o]" -map "[o]" any-hour-voice.mp3
+ffmpeg -v error -y -ss 2 -i any-hour-music.m4a -i any-hour-voice.mp3 -filter_complex "[1]apad[v];[0:a][v]sidechaincompress=threshold=0.03:ratio=2.5:attack=15:release=250[o]" -map "[o]" -t 17.5 any-hour-music.mp3

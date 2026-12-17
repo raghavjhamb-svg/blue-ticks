@@ -15,7 +15,7 @@ Open `index.html` in a browser. There's nothing to install.
 - **Stills:** GPT Image 2.5, in invideo
 - **Moving shots:** Seedance 2.5, in invideo
 - **Voice, music and location sound:** ElevenLabs, in invideo
-- **Any Hour:** HyperFrames, with sound effects from Pixabay
+- **Any Hour:** HyperFrames, with voice and music from Suno and sound effects from Pixabay
 - **Chat screens, edit, mix and page:** Claude Code
 
 The raw clips and audio aren't in this repo, so `tools/` and `any-hour/` are here to show how the films were made. They won't fully render without those files.
